@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal-App Start</title>
+<meta name="claude:search" content="Schritt-für-Schritt-Anleitung zum Einrichten: Broker-Konto registrieren, MetaTrader-Konto anlegen, Guthaben einzahlen und die Signal-App verbinden. Eine abhakbare Checkliste mit Fortschrittsbalken in dunklem Design mit goldenem Akzent. Onboarding, Einrichtungsanleitung, Setup-Checkliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#1a1a1c;--line:#2c2c30;--ink:#f2f2f3;--mut:#9a9aa2;--gold:#f5b400;--red:#ff5a5f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:8px 0 10px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 18px}
+.prog{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.prog p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.warn{border:1px solid var(--red);border-radius:14px;padding:14px 16px;margin:18px 0;background:#2a1213}
+.warn b{color:var(--red)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+section.done{opacity:.6}
+h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+h2 span{flex:none;width:32px;height:32px;border-radius:10px;background:var(--gold);color:#111;display:grid;place-items:center;font-size:15px}
+section>p{color:var(--mut);margin:4px 0 10px}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--gold)}
+.k{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:15px}
+.k dt{color:var(--mut)}.k dd{margin:0;font-weight:600}
+.copy{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.copy code{background:#000;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;overflow-wrap:anywhere}
+button,a.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 16px;border-radius:12px;border:0;background:var(--gold);color:#111;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tip{font-size:14px;color:var(--mut);margin:8px 0 0}
+.lock{border-left:3px solid var(--gold);padding:8px 12px;margin:10px 0;background:#141414;border-radius:0 10px 10px 0;font-size:15px}
+footer{color:var(--mut);font-size:13px;margin-top:24px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>In 5 Schritten startklar</h1>
+<p class="lead">Dauer etwa 30–60 Minuten (die Verifizierung kann länger dauern). Hake jeden Punkt ab – dein Fortschritt bleibt auf diesem Gerät gespeichert.</p>
+
+<div class="prog"><div class="bar"><i id="fill"></i></div><p id="ptext">0 von 0 erledigt</p></div>
+
+<div class="warn"><b>Wichtig vor dem Start:</b> Trading mit Hebel (hier 1:1000) kann sehr schnell zu Verlusten bis zum gesamten eingezahlten Betrag führen. Signale sind keine Garantie. Zahle nur Geld ein, dessen Verlust du verkraften kannst. Diese Anleitung ist keine Anlageberatung.</div>
+
+<section id="s1">
+<h2><span>1</span>Bei TradeQuo registrieren</h2>
+<p>Über diesen Link anmelden, damit dein Konto unserer Gruppe zugeordnet wird.</p>
+<div class="copy"><a class="btn" href="https://my.tradequo.com/register?referral=01a2327b-f910-7381-a88f-6ade9de70db9">Zur Registrierung</a><button class="ghost" data-copy="https://my.tradequo.com/register?referral=01a2327b-f910-7381-a88f-6ade9de70db9">Link kopieren</button></div>
+<label><input type="checkbox" id="c1a"> Konto mit E-Mail angelegt und E-Mail bestätigt</label>
+<label><input type="checkbox" id="c1b"> Verifizierung abgeschlossen (Ausweis und ggf. Adressnachweis hochgeladen, Freigabe erhalten)</label>
+<p class="tip">Ohne abgeschlossene Verifizierung kannst du meist nicht einzahlen. Plane dafür etwas Wartezeit ein.</p>
+</section>
+
+<section id="s2">
+<h2><span>2</span>MetaTrader-Konto anlegen</h2>
+<p>Im TradeQuo-Bereich ein neues Handelskonto eröffnen – genau mit diesen Einstellungen:</p>
+<dl class="k"><dt>Kontoart</dt><dd>Live (echtes Konto)</dd><dt>Typ</dt><dd>Standard</dd><dt>Währung</dt><dd>USD</dd><dt>Hebel</dt><dd>1:1000</dd><dt>Modus</dt><dd>Hedging</dd></dl>
+<label><input type="checkbox" id="c2a"> Konto mit genau diesen Einstellungen erstellt</label>
+<label><input type="checkbox" id="c2b"> Konto-ID (Login-Nummer) und Master-Passwort sicher notiert</label>
+<div class="lock">🔒 Das <b>Master-Passwort</b> erlaubt Handeln mit deinem Geld. Gib es nur in MetaTrader und in der Signal-App ein. Niemand aus der Gruppe fragt dich danach – schick es nie per Chat oder WhatsApp.</div>
+</section>
+
+<section id="s3">
+<h2><span>3</span>Guthaben einzahlen</h2>
+<p>Im TradeQuo-Bereich auf das neue MetaTrader-Konto einzahlen.</p>
+<dl class="k"><dt>Vorschlag</dt><dd>200 $</dd></dl>
+<label><input type="checkbox" id="c3a"> Einzahlung auf das richtige Konto (ID aus Schritt 2) ist angekommen</label>
+<p class="tip">Bei kleinen Konten ist schon der kleinstmögliche Trade im Verhältnis groß. Mehr Guthaben senkt das Risiko pro Trade nicht automatisch – es zählt die Einstellung in der Signal-App.</p>
+</section>
+
+<section id="s4">
+<h2><span>4</span>In MetaTrader nachsehen, wie Gold heißt</h2>
+<p>Jeder Broker nennt Gold etwas anders. Die Signal-App braucht <b>genau</b> diesen Namen.</p>
+<label><input type="checkbox" id="c4a"> MetaTrader-App installiert und angemeldet (Server, Konto-ID, Master-Passwort)</label>
+<div class="copy"><span>Server:</span><code>TradeQuo-Server</code><button class="ghost" data-copy="TradeQuo-Server">Kopieren</button></div>
+<label><input type="checkbox" id="c4b"> Unter „Kurse“ bzw. „Marktübersicht“ auf <b>+</b> tippen, nach „XAU“ oder „Gold“ suchen</label>
+<label><input type="checkbox" id="c4c"> Den genauen Namen notiert – mit allen Zeichen, z. B. Punkt oder Endung</label>
+<p class="tip">Beispiele, wie es aussehen kann: XAUUSD · XAUUSD. · XAUUSDm · GOLD. Groß-/Kleinschreibung und Endung genau übernehmen.</p>
+</section>
+
+<section id="s5">
+<h2><span>5</span>Signal-App einrichten</h2>
+<p>Mit deiner Einladung anmelden und die Verifizierung durchlaufen, dann MetaTrader verbinden.</p>
+<label><input type="checkbox" id="c5a"> In der Signal-App angemeldet und verifiziert</label>
+<label><input type="checkbox" id="c5b"> MetaTrader verbunden mit Konto-ID und Master-Passwort</label>
+<div class="copy"><span>Server:</span><code>TradeQuo-Server</code><button class="ghost" data-copy="TradeQuo-Server">Kopieren</button></div>
+<label><input type="checkbox" id="c5c"> Gold-Name aus Schritt 4 genau so eingetragen</label>
+<label><input type="checkbox" id="c5d"> Risiko-Einstellung gewählt (für den Anfang: die vorsichtigste)</label>
+<label><input type="checkbox" id="c5e"> Ersten Trade im Handbetrieb beobachtet – erst danach Automatik eingeschaltet</label>
+<p class="tip">Wenn ein Trade nicht ausgeführt wird, ist der häufigste Grund ein falsch geschriebener Gold-Name oder Server.</p>
+</section>
+
+<footer>Fragen? Melde dich in der Gruppe – aber schick nie Passwörter.</footer>
+</main>
+<script>
+{
+  const boxes = [...document.querySelectorAll('input[type=checkbox]')];
+  const KEY = 'onboarding-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const fill = document.getElementById('fill'), ptext = document.getElementById('ptext');
+  function update() {
+    const n = boxes.filter(b => b.checked).length;
+    fill.style.width = (100 * n / boxes.length) + '%';
+    ptext.textContent = n === boxes.length ? 'Alles erledigt – du bist startklar.' : n + ' von ' + boxes.length + ' erledigt';
+    document.querySelectorAll('section').forEach(s => { const bs = s.querySelectorAll('input[type=checkbox]'); s.classList.toggle('done', bs.length > 0 && [...bs].every(b => b.checked)); });
+  }
+  boxes.forEach(b => {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => { saved[b.id] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} update(); });
+  });
+  document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const old = btn.textContent;
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Kopiert'; } catch (e) { btn.textContent = 'Bitte markieren'; }
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  }));
+  update();
+}
+</script>
+</body>
+</html>
